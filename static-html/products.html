@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Products | SynBioEra</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="images/synbioera_logo.png" alt="SynBioEra"></a>
+      <ul class="nav-links">
+        <li><a href="about.html">ABOUT US</a></li>
+        <li class="dropdown">
+          <a href="pipeline.html">PIPELINE</a>
+          <ul class="dropdown-menu">
+            <li><a href="pipeline.html">Overview</a></li>
+            <li><a href="pipeline.html#hyperuricemia">Hyperuricemia</a></li>
+            <li><a href="pipeline.html#diabetes">Diabetes</a></li>
+            <li><a href="pipeline.html#antiaging">Anti-Aging Probiotic</a></li>
+            <li><a href="pipeline.html#haircare">Anti-hair Loss, Hair Care</a></li>
+            <li><a href="pipeline.html#wrinkle">Anti-wrinkle, Repair</a></li>
+          </ul>
+        </li>
+        <li><a href="products.html" class="active">PRODUCTS</a></li>
+        <li><a href="science.html">SCIENCE</a></li>
+        <li><a href="investors.html">INVESTORS</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+      </ul>
+      <a href="contact.html" class="nav-cta">GET IN TOUCH</a>
+    </div>
+  </nav>
+
+  <div style="height:72px;"></div>
+
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="text-center mb-16">
+        <span class="section-label">PRODUCTS</span>
+        <h1 class="section-title">Our Products</h1>
+        <p class="section-subtitle">Two product lines leveraging ECNU's proprietary probiotic strains for daily wellness support.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:48px;">
+        <!-- Common Food -->
+        <div class="reveal product-card">
+          <div class="product-img"><img src="images/%E8%91%89%E7%94%B0%E5%BC%B7%E5%9C%8B%E5%86%85%E6%99%AE%E9%80%9A%E9%A3%9F%E5%93%81%E9%99%8D%E5%B0%BF%E9%85%B8%E7%9B%8A%E7%94%9F%E8%8F%8C.jpg" alt="Common Food probiotic product"></div>
+          <div class="product-body">
+            <div style="margin-bottom:12px;"><span class="badge badge-green">COMMON FOOD</span></div>
+            <p style="font-size:14px; color:var(--body); line-height:1.7; margin-bottom:12px;">Food-grade probiotic powder strips for daily wellness. Each box contains 30 individual sachets.</p>
+            <p style="font-size:14px; color:var(--muted); margin-bottom:12px;">Developed from proprietary strains isolated through ECNU's synthetic biology platform.</p>
+            <p style="font-size:14px; color:var(--text); font-weight:600; margin-bottom:12px;">RMB 398/box</p>
+            <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">1 strip daily, dissolved in water.</p>
+          </div>
+        </div>
+
+        <!-- Dietary Supplement -->
+        <div class="reveal product-card">
+          <div class="product-img"><img src="images/%E8%91%89%E7%94%B0%E5%BC%B7%E8%B7%A8%E5%A2%83%E9%99%8D%E5%B0%BF%E9%85%B8%E7%9B%8A%E7%94%9F%E8%8F%8C.jpg" alt="Dietary Supplement product"></div>
+          <div class="product-body">
+            <div style="margin-bottom:12px;"><span class="badge badge-green">DIETARY SUPPLEMENT</span></div>
+            <p style="font-size:14px; color:var(--body); line-height:1.7; margin-bottom:12px;">Premium dietary supplement capsules manufactured in Hong Kong. Enhanced formulation for targeted support.</p>
+            <p style="font-size:14px; color:var(--muted); margin-bottom:12px;">Proprietary strains support the body's natural metabolic processes. Designed to help maintain overall physical balance.</p>
+            <p style="font-size:14px; color:var(--text); font-weight:600; margin-bottom:12px;">RMB 498/bottle (60 capsules)</p>
+            <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">2 capsules daily after meals.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const topBtn = document.createElement('button');
+    topBtn.className = 'scroll-top'; topBtn.innerHTML = '&#8593;';
+    topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.body.appendChild(topBtn);
+    window.addEventListener('scroll', () => topBtn.classList.toggle('show', window.scrollY > 400));
+  </script>
+</body>
+</html>

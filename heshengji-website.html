@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heshengji Biotechnology — Engineered for Balance</title>
+<meta name="description" content="Heshengji Biotechnology is a spin-off from East China Normal University. Science-backed probiotics for daily gut health. Better Gut. Better Life.">
+<meta name="keywords" content="Heshengji, probiotics, synthetic biology, ECNU, gut health, uric acid, biotechnology, Shanghai">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<!-- Lenis Smooth Scroll -->
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        'display': ['Inter', 'sans-serif'],
+        'label': ['Space Grotesk', 'sans-serif'],
+      },
+      colors: {
+        'hsj': {
+          'bg': '#F6F7F2',
+          'dark': '#111111',
+          'green': '#2F5D50',
+          'text': '#0B0B0B',
+          'muted': '#6E6E6E',
+        }
+      },
+      boxShadow: {
+        'product': '0 18px 60px rgba(0,0,0,0.10)',
+        'product-hover': '0 24px 80px rgba(0,0,0,0.16)',
+        'btn': '0 8px 30px rgba(47,93,80,0.35)',
+        'card': '0 8px 40px rgba(0,0,0,0.06)',
+        'card-hover': '0 16px 60px rgba(0,0,0,0.12)',
+      }
+    }
+  }
+}
+</script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: auto; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #F6F7F2;
+    color: #0B0B0B;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .font-display {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .font-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Grain overlay */
+  .grain-overlay {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 9999;
+    opacity: 0.035; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Toast */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translate(-50%, 24px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+  @keyframes fadeOutDown {
+    from { opacity: 1; transform: translate(-50%, 0); }
+    to { opacity: 0; transform: translate(-50%, 24px); }
+  }
+  .toast-enter { animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .toast-exit { animation: fadeOutDown 0.3s ease-in forwards; }
+
+  /* Selection */
+  ::selection { background: rgba(47, 93, 80, 0.25); color: #0B0B0B; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #F6F7F2; }
+  ::-webkit-scrollbar-thumb { background: #2F5D50; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #1e473c; }
+
+  /* Nav link underline */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: #2F5D50;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+
+  /* Card hover lift */
+  .card-lift {
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 60px rgba(0,0,0,0.12);
+  }
+
+  /* Button hover */
+  .btn-primary {
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-primary:hover {
+    background: #1e473c;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(47,93,80,0.35);
+  }
+
+  /* Image hover zoom */
+  .img-zoom { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+  .img-zoom:hover { transform: scale(1.1); }
+
+  /* Form focus */
+  .form-input {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: #2F5D50;
+    box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.15);
+  }
+
+  /* Lenis */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+  /* Perspective for 3D text animations */
+  .perspective-text { perspective: 800px; }
+
+  /* Pinned sections */
+  .pinned-section {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.4s ease;
+  }
+
+  /* Focus visible */
+  :focus-visible {
+    outline: 2px solid #2F5D50;
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Grain Overlay -->
+<div class="grain-overlay"></div>
+
+<!-- Toast Container -->
+<div id="toast-container" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[100]"></div>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-700 py-6">
+  <div class="w-full px-6 lg:px-[6vw] flex items-center justify-between">
+    <a href="#hero" class="font-label text-xs tracking-[0.18em] text-[#0B0B0B] hover:text-[#2F5D50] transition-colors duration-300 scroll-to">
+      HESHENGJI
+    </a>
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="#science" class="nav-item nav-link font-label text-[11px] tracking-[0.12em] text-[#0B0B0B] hover:text-[#2F5D50] transition-colors duration-300 scroll-to">Science</a>
+      <a href="#product" class="nav-item nav-link font-label text-[11px] tracking-[0.12em] text-[#0B0B0B] hover:text-[#2F5D50] transition-colors duration-300 scroll-to">Product</a>
+      <a href="#about" class="nav-item nav-link font-label text-[11px] tracking-[0.12em] text-[#0B0B0B] hover:text-[#2F5D50] transition-colors duration-300 scroll-to">About</a>
+      <a href="#investors" class="nav-item nav-link font-label text-[11px] tracking-[0.12em] text-[#0B0B0B] hover:text-[#2F5D50] transition-colors duration-300 scroll-to">Investors</a>
+      <a href="#contact" class="nav-item nav-link font-label text-[11px] tracking-[0.12em] text-[#0B0B0B] hover:text-[#2F5D50] transition-colors duration-300 scroll-to">Contact</a>
+    </div>
+    <button id="menu-toggle" class="lg:hidden p-2 hover:bg-[#0B0B0B]/5 rounded-full transition-colors" aria-label="Toggle menu">
+      <svg id="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <svg id="close-icon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="mobile-menu lg:hidden absolute top-full left-0 right-0 bg-[#F6F7F2]/98 backdrop-blur-xl border-t border-[#0B0B0B]/10 overflow-hidden max-h-0 opacity-0">
+    <div class="py-6 px-6">
+      <a href="#science" class="mobile-nav-link block w-full text-left py-3 font-label text-sm tracking-[0.12em] text-[#0B0B0B] hover:text-[#2F5D50] transition-colors border-b border-[#0B0B0B]/5 scroll-to">Science</a>
+      <a href="#product" class="mobile-nav-link block w-full text-left py-3 font-label text-sm tracking-[0.12em] text-[#0B0B0B] hover:text-[#2F5D50] transition-colors border-b border-[#0B0B0B]/5 scroll-to">Product</a>
+      <a href="#about" class="mobile-nav-link block w-full text-left py-3 font-label text-sm tracking-[0.12em] text-[#0B0B0B] hover:text-[#2F5D50] transition-colors border-b border-[#0B0B0B]/5 scroll-to">About</a>
+      <a href="#investors" class="mobile-nav-link block w-full text-left py-3 font-label text-sm tracking-[0.12em] text-[#0B0B0B] hover:text-[#2F5D50] transition-colors border-b border-[#0B0B0B]/5 scroll-to">Investors</a>
+      <a href="#contact" class="mobile-nav-link block w-full text-left py-3 font-label text-sm tracking-[0.12em] text-[#0B0B0B] hover:text-[#2F5D50] transition-colors scroll-to">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section id="hero" class="pinned-section hero-section">
+  <div class="absolute inset-0">
+    <img src="images/hero_portrait.jpg" alt="Hero" class="hero-bg-img w-full h-full object-cover" style="opacity:0;">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#F6F7F2]/30 via-transparent to-[#F6F7F2]/50"></div>
+  </div>
+  <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
+    <h1 class="hero-headline font-display text-[clamp(36px,6vw,96px)] leading-[1.05] text-[#0B0B0B] mb-6 perspective-text">
+      <span class="inline-block">ENGINEERED</span> <span class="inline-block">FOR</span> <span class="inline-block">BALANCE</span>
+    </h1>
+    <p class="hero-sub text-[clamp(14px,1.3vw,20px)] text-[#4a4a4a] max-w-lg mb-10" style="opacity:0;">
+      A daily probiotic system designed to restore rhythm.
+    </p>
+    <a href="#product" class="hero-cta btn-primary inline-flex items-center gap-2 px-8 py-3.5 bg-[#2F5D50] text-white text-sm font-medium rounded-full scroll-to" style="opacity:0;">
+      Explore the system
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hero-arrow transition-transform duration-300"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </a>
+  </div>
+  <div class="hero-legal absolute bottom-8 left-[6vw] z-10" style="opacity:0;">
+    <p class="text-[11px] text-[#6E6E6E] max-w-xs leading-relaxed">
+      Dietary supplement. Not intended to diagnose, treat, cure, or prevent any disease.
+    </p>
+  </div>
+</section>
+
+<!-- ==================== PROMISE ==================== -->
+<section id="science" class="pinned-section promise-section">
+  <div class="absolute inset-0">
+    <img src="images/science_lab.jpg" alt="Science Lab" class="promise-bg-img w-full h-full object-cover" style="opacity:0;">
+    <div class="promise-overlay absolute inset-0" style="opacity:0; background: linear-gradient(90deg, rgba(246,247,242,0.92) 0%, rgba(246,247,242,0.7) 50%, rgba(246,247,242,0.2) 100%);"></div>
+  </div>
+  <div class="relative z-10 flex flex-col justify-center h-full px-[10vw]">
+    <h2 class="promise-headline font-display text-[clamp(30px,4.5vw,76px)] leading-[1.1] text-[#0B0B0B] mb-6 max-w-[44vw]" style="opacity:0;">
+      SCIENCE-BACKED,<br>DAILY RELIEF
+    </h2>
+    <p class="promise-body text-[clamp(14px,1.1vw,18px)] text-[#4a4a4a] max-w-[34vw] mb-8 leading-relaxed" style="opacity:0;">
+      Clinically studied strains from East China Normal University. Clean formulation.
+      Designed for people who expect more from a probiotic. Our patented D801 strain
+      delivers measurable uric acid reduction.
+    </p>
+    <a href="#about" class="promise-cta inline-flex items-center gap-2 text-sm font-medium text-[#2F5D50] hover:gap-3 transition-all duration-300 group w-fit scroll-to" style="opacity:0;">
+      <span class="border-b-2 border-[#2F5D50] pb-0.5">See the research</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform duration-300"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ==================== PRODUCT SPOTLIGHT ==================== -->
+<section id="product" class="pinned-section product-section">
+  <div class="absolute inset-0">
+    <img src="images/product_bottle.jpg" alt="Product" class="product-bg-img w-full h-full object-cover" style="opacity:0;">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#F6F7F2]/80 via-transparent to-[#F6F7F2]/40"></div>
+  </div>
+  <div class="product-narrative absolute top-[10vh] left-1/2 -translate-x-1/2 w-[88vw] py-4 px-6 bg-[#F6F7F2]/92 backdrop-blur-md text-center" style="opacity:0;">
+    <p class="font-label text-[clamp(11px,1vw,14px)] tracking-[0.14em] text-[#6E6E6E]">
+      A story about restoring rhythm. Not chasing it.
+    </p>
+  </div>
+  <div class="relative z-10 flex flex-col justify-end h-full pb-[10vh] px-[8vw]">
+    <div class="flex items-end justify-between gap-8">
+      <div class="max-w-[50vw]">
+        <h2 class="product-headline font-display text-[clamp(32px,5vw,84px)] leading-[1.1] text-[#0B0B0B] mb-4" style="opacity:0;">
+          RESTORE<br>YOUR RHYTHM
+        </h2>
+        <p class="product-body text-[clamp(13px,1vw,16px)] text-[#4a4a4a] max-w-[36vw] leading-relaxed" style="opacity:0;">
+          Triple-strain targeting. Time-release shell. One capsule, one routine.
+          Ye Tianqiang probiotics — powered by ECNU synthetic biology research.
+        </p>
+      </div>
+      <button onclick="showToast('Our shop is coming soon. Contact us for pre-orders!', 'shop')" class="product-cta-btn btn-primary px-8 py-3.5 bg-[#2F5D50] text-white text-sm font-medium rounded-full inline-flex items-center gap-2 shrink-0" style="opacity:0;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        Shop
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3-STEP SYSTEM ==================== -->
+<section class="relative bg-[#F6F7F2] py-[12vh] px-[8vw]">
+  <div class="mb-20 flow-animate">
+    <h2 class="font-display text-[clamp(28px,3.8vw,60px)] text-[#0B0B0B] mb-4">THE 3-STEP SYSTEM</h2>
+    <p class="text-[#6E6E6E] text-lg max-w-md">Balance. Cleanse. Protect. One month. One routine.</p>
+  </div>
+  <div class="grid lg:grid-cols-3 gap-8">
+    <div class="step-card card-lift bg-white p-8 shadow-card">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="font-label text-xs tracking-[0.14em] text-[#2F5D50]">STEP 01</span>
+        <div class="flex-1 h-px bg-[#2F5D50]/20"></div>
+      </div>
+      <div class="aspect-[4/3] mb-6 overflow-hidden bg-[#F6F7F2]">
+        <img src="images/9f3da2a1157e73e01398d745fc4d89dc.jpg" alt="Balance" class="w-full h-full object-cover img-zoom">
+      </div>
+      <h3 class="font-display text-2xl text-[#0B0B0B] mb-3">BALANCE</h3>
+      <p class="text-[#6E6E6E] text-sm leading-relaxed">Reinforce your gut barrier and calm bloating with our patented acidophilus strains.</p>
+    </div>
+    <div class="step-card card-lift bg-white p-8 shadow-card">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="font-label text-xs tracking-[0.14em] text-[#2F5D50]">STEP 02</span>
+        <div class="flex-1 h-px bg-[#2F5D50]/20"></div>
+      </div>
+      <div class="aspect-[4/3] mb-6 overflow-hidden bg-[#F6F7F2]">
+        <img src="images/b96e463fb457aa493c89a280867c962b.jpg" alt="Cleanse" class="w-full h-full object-cover img-zoom">
+      </div>
+      <h3 class="font-display text-2xl text-[#0B0B0B] mb-3">CLEANSE</h3>
+      <p class="text-[#6E6E6E] text-sm leading-relaxed">Support regularity and clear metabolic load. Targeted uric acid reduction begins.</p>
+    </div>
+    <div class="step-card card-lift bg-white p-8 shadow-card">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="font-label text-xs tracking-[0.14em] text-[#2F5D50]">STEP 03</span>
+        <div class="flex-1 h-px bg-[#2F5D50]/20"></div>
+      </div>
+      <div class="aspect-[4/3] mb-6 overflow-hidden bg-[#F6F7F2]">
+        <img src="images/3997f592cf3aab8445e27a878aa43281.jpg" alt="Protect" class="w-full h-full object-cover img-zoom">
+      </div>
+      <h3 class="font-display text-2xl text-[#0B0B0B] mb-3">PROTECT</h3>
+      <p class="text-[#6E6E6E] text-sm leading-relaxed">Strengthen immune resilience for the long run. Maintain optimal gut flora balance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INGEST / PROTECT ==================== -->
+<section class="pinned-section ingest-section">
+  <div class="absolute inset-0">
+    <img src="images/capsule_ingest.jpg" alt="Ingest" class="ingest-bg-img w-full h-full object-cover" style="opacity:0;">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#F6F7F2]/90 via-[#F6F7F2]/50 to-transparent"></div>
+  </div>
+  <div class="relative z-10 flex flex-col justify-center h-full px-[10vw]">
+    <h2 class="ingest-headline font-display text-[clamp(36px,5.5vw,88px)] leading-[1.1] text-[#0B0B0B] mb-10" style="opacity:0;">
+      INGEST.<br>PROTECT.<br>REPEAT.
+    </h2>
+    <div class="ingest-benefits space-y-5 mb-12" style="opacity:0;">
+      <div class="flex items-center gap-4 group">
+        <div class="w-10 h-10 rounded-full bg-[#2F5D50]/10 flex items-center justify-center group-hover:bg-[#2F5D50]/20 transition-colors duration-300">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <span class="font-label text-xs tracking-[0.12em] text-[#0B0B0B]">Gut barrier support</span>
+      </div>
+      <div class="flex items-center gap-4 group">
+        <div class="w-10 h-10 rounded-full bg-[#2F5D50]/10 flex items-center justify-center group-hover:bg-[#2F5D50]/20 transition-colors duration-300">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </div>
+        <span class="font-label text-xs tracking-[0.12em] text-[#0B0B0B]">Bloat + irregularity relief</span>
+      </div>
+      <div class="flex items-center gap-4 group">
+        <div class="w-10 h-10 rounded-full bg-[#2F5D50]/10 flex items-center justify-center group-hover:bg-[#2F5D50]/20 transition-colors duration-300">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+        </div>
+        <span class="font-label text-xs tracking-[0.12em] text-[#0B0B0B]">Immune resilience</span>
+      </div>
+    </div>
+    <a href="#about" class="ingest-cta inline-flex items-center gap-2 text-sm font-medium text-[#2F5D50] hover:gap-3 transition-all duration-300 group w-fit scroll-to" style="opacity:0;">
+      <span class="border-b-2 border-[#2F5D50] pb-0.5">Read the protocol</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform duration-300"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ==================== ABOUT / SCIENCE ==================== -->
+<section id="about" class="relative bg-[#F6F7F2] py-[12vh] px-[8vw]">
+  <div class="grid lg:grid-cols-2 gap-20 items-start">
+    <div class="lg:sticky lg:top-[15vh]">
+      <h2 class="flow-animate font-display text-[clamp(28px,3.8vw,60px)] text-[#0B0B0B] mb-6 leading-[1.1]">
+        BORN IN THE LAB.<br>BUILT FOR DAILY LIFE.
+      </h2>
+      <p class="flow-animate text-[#4a4a4a] leading-relaxed mb-10">
+        Heshengji Biotechnology is a spin-off from East China Normal University (ECNU),
+        one of China's premier research institutions. Our technology is powered by the
+        groundbreaking research of Professor Haifeng Ye's team — published in Science,
+        Nature Biotechnology, Nature Cancer, and Science Translational Medicine.
+      </p>
+      <div class="flow-animate flex flex-wrap gap-10 mb-10">
+        <div class="text-center">
+          <div class="stat-number font-display text-5xl text-[#2F5D50]" data-target="3">0</div>
+          <div class="font-label text-[10px] tracking-[0.14em] text-[#6E6E6E] mt-2">Clinical Strains</div>
+        </div>
+        <div class="text-center">
+          <div class="stat-number font-display text-5xl text-[#2F5D50]" data-target="2">0</div>
+          <div class="font-label text-[10px] tracking-[0.14em] text-[#6E6E6E] mt-2">Patents Pending</div>
+        </div>
+        <div class="text-center">
+          <div class="stat-number font-display text-5xl text-[#2F5D50]" data-target="1">0</div>
+          <div class="font-label text-[10px] tracking-[0.14em] text-[#6E6E6E] mt-2">Daily Capsule</div>
+        </div>
+      </div>
+      <button onclick="showToast('Investor deck download coming soon. Contact us for early access!', 'download')" class="flow-animate btn-primary px-6 py-3.5 bg-[#2F5D50] text-white text-sm font-medium rounded-full inline-flex items-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        Download investor deck
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="space-y-10">
+      <div class="flow-animate card-lift bg-white p-8 shadow-card">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-full bg-[#2F5D50]/10 flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3 class="font-display text-lg text-[#0B0B0B]">Research Excellence</h3>
+        </div>
+        <p class="text-[#4a4a4a] text-sm leading-relaxed mb-5">
+          Professor Ye Haifeng received his Ph.D from ETH Zurich and completed postdoctoral
+          research with Prof. Martin Fussenegger. His team has published in the world's top
+          journals and holds multiple patents in synthetic biology and optogenetics.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 bg-[#F6F7F2] text-xs text-[#6E6E6E] font-medium rounded-sm">Science</span>
+          <span class="px-3 py-1.5 bg-[#F6F7F2] text-xs text-[#6E6E6E] font-medium rounded-sm">Nature Biotech</span>
+          <span class="px-3 py-1.5 bg-[#F6F7F2] text-xs text-[#6E6E6E] font-medium rounded-sm">Nature Cancer</span>
+          <span class="px-3 py-1.5 bg-[#F6F7F2] text-xs text-[#6E6E6E] font-medium rounded-sm">Sci. Trans. Med.</span>
+          <span class="px-3 py-1.5 bg-[#F6F7F2] text-xs text-[#6E6E6E] font-medium rounded-sm">PNAS</span>
+        </div>
+      </div>
+
+      <div class="flow-animate card-lift bg-white p-8 shadow-card">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-full bg-[#2F5D50]/10 flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"></path><path d="M14 2v7.31"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6 6 0 1 1-4 0"></path><path d="M5.52 16h12.96"></path></svg>
+          </div>
+          <h3 class="font-display text-lg text-[#0B0B0B]">Core Technology</h3>
+        </div>
+        <p class="text-[#4a4a4a] text-sm leading-relaxed">
+          Our proprietary D801 strain was isolated through rigorous screening at ECNU's
+          Biomedical Synthetic Biology Research Center. The strain demonstrates exceptional
+          uric acid degrading capability — validated through clinical trials at Shanghai's
+          premier hospitals.
+        </p>
+      </div>
+
+      <div class="flow-animate overflow-hidden shadow-card">
+        <img src="images/da40d202ff9421ac2a2cc8b434c0d759.jpg" alt="Presentation" class="w-full aspect-video object-cover img-zoom">
+        <p class="text-xs text-[#6E6E6E] mt-3 text-center">Dr. Kong Deqiang presenting at SCI+FEST 2026</p>
+      </div>
+
+      <div class="flow-animate bg-white p-8 shadow-card">
+        <h3 class="font-display text-lg text-[#0B0B0B] mb-5">Team Leadership</h3>
+        <div class="grid grid-cols-2 gap-5">
+          <div class="flex items-center gap-4">
+            <img src="images/64d82114b9b5456787030861b03a5e21.jpg" alt="Prof. Haifeng Ye" class="w-14 h-14 rounded-full object-cover shadow-md">
+            <div>
+              <div class="text-sm font-semibold text-[#0B0B0B]">Prof. Haifeng Ye</div>
+              <div class="text-xs text-[#6E6E6E]">Chief Scientist</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <img src="images/3a49f0650819c67aabb2570badc05fd4.jpg" alt="Dr. Jinzhong Tian" class="w-14 h-14 rounded-full object-cover shadow-md">
+            <div>
+              <div class="text-sm font-semibold text-[#0B0B0B]">Dr. Jinzhong Tian</div>
+              <div class="text-xs text-[#6E6E6E]">Senior Researcher</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GRADIENT TRANSITION TO CLOSING ==================== -->
+<section class="relative h-[50vh] overflow-hidden">
+  <div class="absolute inset-0" style="background: linear-gradient(to bottom, #F6F7F2 0%, #8a8a8a 50%, #111111 100%);"></div>
+</section>
+
+<!-- ==================== CLOSING ==================== -->
+<section class="pinned-section closing-section">
+  <div class="closing-bg absolute inset-0 bg-[#111111]" style="opacity:0;"></div>
+  <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
+    <h2 class="closing-headline font-display text-[clamp(44px,7.5vw,130px)] leading-[1.05] text-[#F6F7F2] mb-8" style="opacity:0;">
+      BETTER GUT.<br>BETTER LIFE.
+    </h2>
+    <p class="closing-tagline font-label text-[13px] tracking-[0.18em] text-[#F6F7F2]/60 mb-14" style="opacity:0;">
+      HESHENGJI — Daily probiotics, refined.
+    </p>
+    <div class="closing-footer flex items-center gap-10" style="opacity:0;">
+      <a href="#" class="text-sm text-[#F6F7F2]/50 hover:text-[#F6F7F2] transition-colors duration-300">Privacy</a>
+      <a href="#" class="text-sm text-[#F6F7F2]/50 hover:text-[#F6F7F2] transition-colors duration-300">Terms</a>
+      <a href="#contact" class="text-sm text-[#F6F7F2]/50 hover:text-[#F6F7F2] transition-colors duration-300 scroll-to">Contact</a>
+      <a href="#investors" class="text-sm text-[#F6F7F2]/50 hover:text-[#F6F7F2] transition-colors duration-300 scroll-to">Investors</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INVESTORS ==================== -->
+<section id="investors" class="relative bg-[#F6F7F2] py-[12vh] px-[8vw]">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="flow-animate font-display text-[clamp(28px,3.8vw,60px)] text-[#0B0B0B] mb-6 text-center">INVESTORS</h2>
+    <p class="flow-animate text-[#4a4a4a] text-center max-w-2xl mx-auto mb-16 leading-relaxed">
+      Heshengji Biotechnology represents a unique opportunity to invest in cutting-edge
+      synthetic biology with immediate product-market fit. Our spin-off structure
+      (Hesheng Jikang) enables targeted fundraising of 50–100 million RMB for rapid
+      probiotic commercialization.
+    </p>
+    <div class="grid md:grid-cols-3 gap-8 mb-16">
+      <div class="investor-card card-lift bg-white p-8 shadow-card">
+        <div class="w-12 h-12 rounded-full bg-[#2F5D50]/10 flex items-center justify-center mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"></path><path d="M14 2v7.31"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6 6 0 1 1-4 0"></path><path d="M5.52 16h12.96"></path></svg>
+        </div>
+        <h3 class="font-display text-lg text-[#0B0B0B] mb-3">Product Pipeline</h3>
+        <p class="text-[#6E6E6E] text-sm leading-relaxed">Two-track strategy: Serious healthcare (GMO therapeutics, 5–10yr) + Greater Health (natural probiotics, ~1yr to market)</p>
+      </div>
+      <div class="investor-card card-lift bg-white p-8 shadow-card">
+        <div class="w-12 h-12 rounded-full bg-[#2F5D50]/10 flex items-center justify-center mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <h3 class="font-display text-lg text-[#0B0B0B] mb-3">Clinical Validation</h3>
+        <p class="text-[#6E6E6E] text-sm leading-relaxed">Ongoing trials at Shanghai Tenth People's Hospital and Sixth People's Hospital with measurable efficacy data.</p>
+      </div>
+      <div class="investor-card card-lift bg-white p-8 shadow-card">
+        <div class="w-12 h-12 rounded-full bg-[#2F5D50]/10 flex items-center justify-center mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </div>
+        <h3 class="font-display text-lg text-[#0B0B0B] mb-3">Market Opportunity</h3>
+        <p class="text-[#6E6E6E] text-sm leading-relaxed">Cross-border model: Hong Kong production, mainland China sales. Targeting hyperuricemia, metabolic syndrome, and immune health.</p>
+      </div>
+    </div>
+    <div class="flow-animate bg-[#111111] p-10 text-center rounded-sm">
+      <h3 class="font-display text-2xl text-[#F6F7F2] mb-4">Interested in partnering?</h3>
+      <p class="text-[#F6F7F2]/70 text-sm mb-8 max-w-lg mx-auto leading-relaxed">
+        We welcome strategic investors who share our vision of making cutting-edge
+        synthetic biology affordable and accessible to everyone.
+      </p>
+      <a href="#contact" class="btn-primary px-8 py-3.5 bg-[#2F5D50] text-white text-sm font-medium rounded-full inline-flex items-center gap-2 scroll-to">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        Contact our team
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT / FOOTER ==================== -->
+<section id="contact" class="relative bg-[#F6F7F2] py-[12vh] px-[8vw]">
+  <div class="grid lg:grid-cols-2 gap-20 max-w-6xl mx-auto">
+    <div class="contact-form">
+      <h2 class="font-display text-3xl text-[#0B0B0B] mb-8">Get in touch</h2>
+      <form class="space-y-5" onsubmit="event.preventDefault(); showToast('Thank you! We will get back to you within 24 hours.', 'check');">
+        <div>
+          <label class="font-label text-[10px] tracking-[0.14em] text-[#6E6E6E] block mb-2">NAME</label>
+          <input type="text" class="form-input w-full px-4 py-3.5 bg-white border border-[#0B0B0B]/10 text-[#0B0B0B] text-sm rounded-sm" placeholder="Your name" required>
+        </div>
+        <div>
+          <label class="font-label text-[10px] tracking-[0.14em] text-[#6E6E6E] block mb-2">EMAIL</label>
+          <input type="email" class="form-input w-full px-4 py-3.5 bg-white border border-[#0B0B0B]/10 text-[#0B0B0B] text-sm rounded-sm" placeholder="you@company.com" required>
+        </div>
+        <div>
+          <label class="font-label text-[10px] tracking-[0.14em] text-[#6E6E6E] block mb-2">INTERESTED IN</label>
+          <select class="form-input w-full px-4 py-3.5 bg-white border border-[#0B0B0B]/10 text-[#0B0B0B] text-sm rounded-sm">
+            <option>Product Inquiry</option>
+            <option>Investment Opportunity</option>
+            <option>Partnership</option>
+            <option>Media</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-label text-[10px] tracking-[0.14em] text-[#6E6E6E] block mb-2">MESSAGE</label>
+          <textarea rows="4" class="form-input w-full px-4 py-3.5 bg-white border border-[#0B0B0B]/10 text-[#0B0B0B] text-sm resize-none rounded-sm" placeholder="Tell us about your inquiry..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary px-8 py-3.5 bg-[#2F5D50] text-white text-sm font-medium rounded-full inline-flex items-center gap-2">
+          Send message
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="space-y-10">
+      <div>
+        <h3 class="font-display text-xl text-[#0B0B0B] mb-5">Contact Information</h3>
+        <div class="space-y-5">
+          <div class="flex items-center gap-4 group">
+            <div class="w-10 h-10 rounded-full bg-[#2F5D50]/10 flex items-center justify-center group-hover:bg-[#2F5D50]/20 transition-colors duration-300">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </div>
+            <span class="text-[#4a4a4a] text-sm">hello@heshengji.com</span>
+          </div>
+          <div class="flex items-center gap-4 group">
+            <div class="w-10 h-10 rounded-full bg-[#2F5D50]/10 flex items-center justify-center group-hover:bg-[#2F5D50]/20 transition-colors duration-300">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <span class="text-[#4a4a4a] text-sm">Shanghai, China / Singapore</span>
+          </div>
+          <div class="flex items-center gap-4 group">
+            <div class="w-10 h-10 rounded-full bg-[#2F5D50]/10 flex items-center justify-center group-hover:bg-[#2F5D50]/20 transition-colors duration-300">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            </div>
+            <span class="text-[#4a4a4a] text-sm">+86 21 XXXX XXXX</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-xl text-[#0B0B0B] mb-5">Products</h3>
+        <div class="space-y-4">
+          <div class="flex items-center gap-5 group cursor-pointer" onclick="showToast('Ye Tianqiang Domestic details coming soon!', 'shop')">
+            <img src="images/葉田強国内普通食品降尿酸益生菌.jpg" alt="Domestic" class="w-16 h-16 object-cover rounded-sm shadow-md group-hover:shadow-lg transition-shadow duration-300">
+            <div>
+              <div class="text-sm font-semibold text-[#0B0B0B]">Ye Tianqiang Domestic</div>
+              <div class="text-xs text-[#6E6E6E]">Standard food grade probiotic</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-5 group cursor-pointer" onclick="showToast('Ye Tianqiang Cross-border details coming soon!', 'shop')">
+            <img src="images/葉田強跨境降尿酸益生菌.jpg" alt="Cross-border" class="w-16 h-16 object-cover rounded-sm shadow-md group-hover:shadow-lg transition-shadow duration-300">
+            <div>
+              <div class="text-sm font-semibold text-[#0B0B0B]">Ye Tianqiang Cross-border</div>
+              <div class="text-xs text-[#6E6E6E]">Premium dietary supplement</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-[#0B0B0B]/10">
+        <p class="text-[11px] text-[#6E6E6E] leading-relaxed">
+          Dietary supplement. These statements have not been evaluated by the Food and Drug Administration.
+          This product is not intended to diagnose, treat, cure, or prevent any disease.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-20 pt-8 border-t border-[#0B0B0B]/10 flex flex-col md:flex-row items-center justify-between gap-4 max-w-6xl mx-auto">
+    <span class="font-label text-xs tracking-[0.18em] text-[#6E6E6E]">HESHENGJI BIOTECHNOLOGY</span>
+    <span class="text-xs text-[#6E6E6E]">&copy; 2025 Heshengji Biotechnology. All rights reserved.</span>
+  </div>
+</section>
+
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// ========== TOAST SYSTEM ==========
+function showToast(message, type) {
+  const container = document.getElementById('toast-container');
+  const existing = container.querySelector('.toast-enter');
+  if (existing) existing.remove();
+
+  const icons = {
+    shop: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>',
+    download: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>',
+    check: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
+  };
+
+  const toast = document.createElement('div');
+  toast.className = 'toast-enter';
+  toast.style.cssText = 'background:#111;color:#fff;padding:16px 24px;border-radius:12px;display:flex;align-items:center;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,0.3);min-width:320px;';
+  toast.innerHTML = icons[type] || icons.check + '<span style="font-size:14px;font-weight:500;">' + message + '</span><button onclick="this.parentElement.remove()" style="margin-left:auto;color:rgba(255,255,255,0.5);background:none;border:none;cursor:pointer;padding:4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>';
+
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.classList.remove('toast-enter');
+    toast.classList.add('toast-exit');
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}
+
+// ========== MOBILE MENU ==========
+let menuOpen = false;
+const menuToggle = document.getElementById('menu-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+const menuIcon = document.getElementById('menu-icon');
+const closeIcon = document.getElementById('close-icon');
+
+menuToggle.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  if (menuOpen) {
+    mobileMenu.style.maxHeight = '400px';
+    mobileMenu.style.opacity = '1';
+    menuIcon.classList.add('hidden');
+    closeIcon.classList.remove('hidden');
+  } else {
+    mobileMenu.style.maxHeight = '0';
+    mobileMenu.style.opacity = '0';
+    menuIcon.classList.remove('hidden');
+    closeIcon.classList.add('hidden');
+  }
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.mobile-nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    menuOpen = false;
+    mobileMenu.style.maxHeight = '0';
+    mobileMenu.style.opacity = '0';
+    menuIcon.classList.remove('hidden');
+    closeIcon.classList.add('hidden');
+  });
+});
+
+// ========== NAV VISIBILITY ==========
+const nav = document.getElementById('main-nav');
+let lastScrollY = 0;
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  if (scrollY > window.innerHeight * 0.5) {
+    nav.classList.add('bg-[#F6F7F2]/90', 'backdrop-blur-lg', 'py-4');
+    nav.classList.remove('bg-transparent', 'py-6');
+    nav.style.boxShadow = '0 1px 0 rgba(0,0,0,0.05)';
+  } else {
+    nav.classList.remove('bg-[#F6F7F2]/90', 'backdrop-blur-lg', 'py-4');
+    nav.classList.add('bg-transparent', 'py-6');
+    nav.style.boxShadow = 'none';
+  }
+  lastScrollY = scrollY;
+}, { passive: true });
+
+// ========== LENIS SMOOTH SCROLL ==========
+const lenis = new Lenis({
+  duration: 1.2,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  touchMultiplier: 2,
+});
+
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+gsap.ticker.lagSmoothing(0);
+
+// Smooth scroll for all .scroll-to links
+document.querySelectorAll('.scroll-to').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) lenis.scrollTo(target, { offset: 0, duration: 1.5 });
+  });
+});
+
+// ========== GSAP ANIMATIONS ==========
+gsap.registerPlugin(ScrollTrigger);
+
+// --- Hero entrance animation ---
+const heroTl = gsap.timeline({ delay: 0.2 });
+heroTl
+  .to('.hero-bg-img', { opacity: 1, scale: 1, duration: 1.4, ease: 'power2.out' }, 0)
+  .to('.hero-headline span', { y: 0, opacity: 1, rotateX: 0, duration: 1, stagger: 0.04, ease: 'power3.out' }, 0.2)
+  .to('.hero-sub', { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }, 0.5)
+  .to('.hero-cta', { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }, 0.6)
+  .to('.hero-legal', { opacity: 1, duration: 0.6 }, 0.8)
+  .to('.nav-item', { opacity: 1, y: 0, duration: 0.7, stagger: 0.06, ease: 'power2.out' }, 0.3);
+
+// Set initial states for hero elements
+gsap.set('.hero-bg-img', { opacity: 0, scale: 1.08 });
+gsap.set('.hero-headline span', { y: 50, opacity: 0, rotateX: 15 });
+gsap.set('.hero-sub', { y: 24, opacity: 0 });
+gsap.set('.hero-cta', { y: 24, opacity: 0 });
+gsap.set('.hero-legal', { opacity: 0 });
+gsap.set('.nav-item', { opacity: 0, y: -10 });
+
+// --- Hero pinned scroll ---
+ScrollTrigger.create({
+  trigger: '.hero-section',
+  start: 'top top',
+  end: '+=140%',
+  pin: true,
+  scrub: 0.7,
+  onUpdate: (self) => {
+    const p = self.progress;
+    if (p > 0.7) {
+      const ep = (p - 0.7) / 0.3;
+      gsap.set('.hero-headline', { y: -26 * ep + 'vh', opacity: Math.max(0, 1 - ep) });
+      gsap.set('.hero-sub', { y: -16 * ep + 'vh', opacity: Math.max(0, 1 - ep * 1.2) });
+      gsap.set('.hero-cta', { y: -16 * ep + 'vh', opacity: Math.max(0, 1 - ep * 1.2) });
+      gsap.set('.hero-legal', { opacity: Math.max(0, 1 - ep * 1.5) });
+      gsap.set('.hero-bg-img', { scale: 1 + 0.06 * ep, y: -4 * ep + 'vh', opacity: Math.max(0.35, 1 - 0.5 * ep) });
+    }
+  },
+  onLeaveBack: () => {
+    gsap.set('.hero-headline, .hero-sub, .hero-cta, .hero-legal', { opacity: 1, y: 0 });
+    gsap.set('.hero-bg-img', { scale: 1, y: 0, opacity: 1 });
+  },
+});
+
+// --- Promise section ---
+gsap.set('.promise-bg-img', { scale: 1.14, x: '8vw', opacity: 0.5 });
+gsap.set('.promise-overlay', { opacity: 0 });
+gsap.set('.promise-headline', { x: '-22vw', opacity: 0, rotateY: 12 });
+gsap.set('.promise-body', { x: '-14vw', opacity: 0 });
+gsap.set('.promise-cta', { x: '-14vw', opacity: 0 });
+
+const promiseTl = gsap.timeline({
+  scrollTrigger: { trigger: '.promise-section', start: 'top top', end: '+=130%', pin: true, scrub: 0.7 }
+});
+promiseTl
+  .to('.promise-bg-img', { scale: 1, x: 0, opacity: 1, duration: 0.3 }, 0)
+  .to('.promise-overlay', { opacity: 1, duration: 0.2 }, 0)
+  .to('.promise-headline', { x: 0, opacity: 1, rotateY: 0, duration: 0.25 }, 0.05)
+  .to('.promise-body', { x: 0, opacity: 1, duration: 0.2 }, 0.12)
+  .to('.promise-cta', { x: 0, opacity: 1, duration: 0.2 }, 0.16)
+  .to('.promise-headline', { x: '-20vw', opacity: 0, duration: 0.25 }, 0.7)
+  .to('.promise-body', { x: '-12vw', opacity: 0, duration: 0.25 }, 0.72)
+  .to('.promise-cta', { x: '-12vw', opacity: 0, duration: 0.25 }, 0.74)
+  .to('.promise-bg-img', { scale: 1.05, opacity: 0.45, duration: 0.3 }, 0.7);
+
+// --- Product section ---
+gsap.set('.product-bg-img', { scale: 1.2, y: '12vh', opacity: 0.6 });
+gsap.set('.product-narrative', { y: '-14vh', opacity: 0 });
+gsap.set('.product-headline', { y: '12vh', opacity: 0, rotateX: 18 });
+gsap.set('.product-body', { y: '8vh', opacity: 0 });
+gsap.set('.product-cta-btn', { y: '8vh', opacity: 0, scale: 0.95 });
+
+const productTl = gsap.timeline({
+  scrollTrigger: { trigger: '.product-section', start: 'top top', end: '+=150%', pin: true, scrub: 0.7 }
+});
+productTl
+  .to('.product-bg-img', { scale: 1, y: 0, opacity: 1, duration: 0.28 }, 0)
+  .to('.product-narrative', { y: 0, opacity: 1, duration: 0.16 }, 0.08)
+  .to('.product-headline', { y: 0, opacity: 1, rotateX: 0, duration: 0.2 }, 0.12)
+  .to('.product-body', { y: 0, opacity: 1, duration: 0.14 }, 0.18)
+  .to('.product-cta-btn', { y: 0, opacity: 1, scale: 1, duration: 0.14 }, 0.22)
+  .to('.product-headline', { y: '-12vh', opacity: 0, duration: 0.25 }, 0.7)
+  .to('.product-body', { y: '-12vh', opacity: 0, duration: 0.25 }, 0.72)
+  .to('.product-cta-btn', { y: '-12vh', opacity: 0, duration: 0.25 }, 0.74)
+  .to('.product-narrative', { y: '-10vh', opacity: 0, duration: 0.3 }, 0.7)
+  .to('.product-bg-img', { scale: 1.04, opacity: 0.5, duration: 0.3 }, 0.7);
+
+// --- Ingest section ---
+gsap.set('.ingest-bg-img', { scale: 1.1, opacity: 0.55 });
+gsap.set('.ingest-headline', { x: '-26vw', opacity: 0, rotateY: 16 });
+gsap.set('.ingest-benefits', { x: '-14vw', opacity: 0 });
+gsap.set('.ingest-cta', { x: '-14vw', opacity: 0 });
+
+const ingestTl = gsap.timeline({
+  scrollTrigger: { trigger: '.ingest-section', start: 'top top', end: '+=140%', pin: true, scrub: 0.7 }
+});
+ingestTl
+  .to('.ingest-bg-img', { scale: 1, opacity: 1, duration: 0.3 }, 0)
+  .to('.ingest-headline', { x: 0, opacity: 1, rotateY: 0, duration: 0.25 }, 0.05)
+  .to('.ingest-benefits', { x: 0, opacity: 1, duration: 0.18 }, 0.15)
+  .to('.ingest-cta', { x: 0, opacity: 1, duration: 0.16 }, 0.2)
+  .to('.ingest-headline', { x: '-20vw', opacity: 0, duration: 0.25 }, 0.7)
+  .to('.ingest-benefits', { opacity: 0, y: '-5vh', duration: 0.25 }, 0.72)
+  .to('.ingest-cta', { opacity: 0, y: '-5vh', duration: 0.25 }, 0.74)
+  .to('.ingest-bg-img', { scale: 1.05, opacity: 0.45, duration: 0.3 }, 0.7);
+
+// --- Closing section ---
+gsap.set('.closing-bg', { opacity: 0 });
+gsap.set('.closing-headline', { y: '22vh', opacity: 0, scale: 0.94 });
+gsap.set('.closing-tagline', { opacity: 0, y: 16 });
+gsap.set('.closing-footer', { opacity: 0, y: 16 });
+
+const closingTl = gsap.timeline({
+  scrollTrigger: { trigger: '.closing-section', start: 'top top', end: '+=130%', pin: true, scrub: 0.7 }
+});
+closingTl
+  .to('.closing-bg', { opacity: 1, duration: 0.35 }, 0)
+  .to('.closing-headline', { y: 0, opacity: 1, scale: 1, duration: 0.3 }, 0.05)
+  .to('.closing-tagline', { opacity: 1, y: 0, duration: 0.18 }, 0.2)
+  .to('.closing-footer', { opacity: 1, y: 0, duration: 0.18 }, 0.25)
+  .to('.closing-headline', { opacity: 0, scale: 0.97, duration: 0.25 }, 0.7)
+  .to('.closing-tagline', { opacity: 0, duration: 0.25 }, 0.72)
+  .to('.closing-footer', { opacity: 0, duration: 0.25 }, 0.74)
+  .to('.closing-bg', { opacity: 0.3, duration: 0.3 }, 0.7);
+
+// --- Flowing sections: flow-animate ---
+gsap.utils.toArray('.flow-animate').forEach((el) => {
+  gsap.fromTo(el, { y: 50, opacity: 0 }, {
+    y: 0, opacity: 1, duration: 1, ease: 'power2.out',
+    scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+  });
+});
+
+// --- Stats counter ---
+gsap.utils.toArray('.stat-number').forEach((el) => {
+  const target = parseInt(el.dataset.target || '0');
+  gsap.fromTo(el, { textContent: 0 }, {
+    textContent: target, duration: 2.2, ease: 'power2.out', snap: { textContent: 1 },
+    scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+  });
+});
+
+// --- Step cards ---
+gsap.utils.toArray('.step-card').forEach((card, i) => {
+  gsap.fromTo(card, { y: 80, opacity: 0, scale: 0.96 }, {
+    y: 0, opacity: 1, scale: 1, duration: 1, delay: i * 0.12, ease: 'power2.out',
+    scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' }
+  });
+});
+
+// --- Investor cards ---
+gsap.utils.toArray('.investor-card').forEach((card, i) => {
+  gsap.fromTo(card, { y: 60, opacity: 0 }, {
+    y: 0, opacity: 1, duration: 0.9, delay: i * 0.1, ease: 'power2.out',
+    scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' }
+  });
+});
+
+// --- Contact form ---
+gsap.fromTo('.contact-form', { y: 50, opacity: 0 }, {
+  y: 0, opacity: 1, duration: 1, ease: 'power2.out',
+  scrollTrigger: { trigger: '.contact-form', start: 'top 85%', toggleActions: 'play none none none' }
+});
+
+// --- Global snap ---
+const pinned = ScrollTrigger.getAll().filter(st => st.vars.pin).sort((a, b) => a.start - b.start);
+const maxScroll = ScrollTrigger.maxScroll(window);
+if (maxScroll && pinned.length > 0) {
+  const ranges = pinned.map(st => ({
+    start: st.start / maxScroll,
+    end: (st.end ?? st.start) / maxScroll,
+    center: (st.start + ((st.end ?? st.start) - st.start) * 0.5) / maxScroll,
+  }));
+  ScrollTrigger.create({
+    snap: {
+      snapTo: (value) => {
+        const inside = ranges.some(r => value >= r.start - 0.03 && value <= r.end + 0.03);
+        if (!inside) return value;
+        return ranges.reduce((closest, r) =>
+          Math.abs(r.center - value) < Math.abs(closest - value) ? r.center : closest,
+          ranges[0]?.center ?? 0
+        );
+      },
+      duration: { min: 0.18, max: 0.45 },
+      delay: 0,
+      ease: 'power2.out',
+    }
+  });
+}
+
+// --- Button hover arrow animation ---
+document.querySelectorAll('.btn-primary').forEach(btn => {
+  const arrow = btn.querySelector('svg:last-child');
+  if (arrow) {
+    btn.addEventListener('mouseenter', () => arrow.style.transform = 'translateX(4px)');
+    btn.addEventListener('mouseleave', () => arrow.style.transform = 'translateX(0)');
+  }
+});
+</script>
+
+</body>
+</html>

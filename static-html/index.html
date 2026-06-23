@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SynBioEra | Invisible Care, Visible Health</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="images/synbioera_logo.png" alt="SynBioEra"></a>
+      <ul class="nav-links">
+        <li><a href="about.html">ABOUT US</a></li>
+        <li class="dropdown">
+          <a href="pipeline.html">PIPELINE</a>
+          <ul class="dropdown-menu">
+            <li><a href="pipeline.html">Overview</a></li>
+            <li><a href="pipeline.html#hyperuricemia">Hyperuricemia</a></li>
+            <li><a href="pipeline.html#diabetes">Diabetes</a></li>
+            <li><a href="pipeline.html#antiaging">Anti-Aging Probiotic</a></li>
+            <li><a href="pipeline.html#haircare">Anti-hair Loss, Hair Care</a></li>
+            <li><a href="pipeline.html#wrinkle">Anti-wrinkle, Repair</a></li>
+          </ul>
+        </li>
+        <li><a href="products.html">PRODUCTS</a></li>
+        <li><a href="science.html">SCIENCE</a></li>
+        <li><a href="investors.html">INVESTORS</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+      </ul>
+      <a href="contact.html" class="nav-cta">GET IN TOUCH</a>
+    </div>
+  </nav>
+
+  <section class="hero" style="padding:0;">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>INVISIBLE CARE,<br>VISIBLE HEALTH</h1>
+      <div class="hero-btns">
+        <a href="about.html" class="btn-primary">Discover More &#8594;</a>
+        <a href="pipeline.html" class="btn-outline">View Pipeline</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Scroll to top button
+    const topBtn = document.createElement('button');
+    topBtn.className = 'scroll-top';
+    topBtn.innerHTML = '&#8593;';
+    topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.body.appendChild(topBtn);
+    window.addEventListener('scroll', () => {
+      topBtn.classList.toggle('show', window.scrollY > 400);
+    });
+  </script>
+</body>
+</html>
